@@ -17,6 +17,7 @@
       --red: #dc2626;
       --red-dark: #b91c1c;
       --gold: #f4b400;
+      --green: #16a34a;
       --border: #e6e2dc;
       --addon-bg: #fff9eb;
       --addon-border: #f0d78c;
@@ -28,22 +29,19 @@
       background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b91c1c 100%);
       color: #fff;
     }
-    .gold-gradient {
-      background: linear-gradient(135deg, #f59e0b 0%, #f4b400 100%);
-      color: #111827;
-    }
 
     header {
       position: sticky; top: 0; z-index: 20;
       background: #fff; border-bottom: 1px solid var(--border);
       padding: 12px 14px;
     }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand { font-size: 1.2rem; font-weight: 800; color: var(--red-dark); }
-    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand { font-size: 1.15rem; font-weight: 800; color: var(--red-dark); }
+    .customer-chip { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .ghost-btn {
       background: #f3f4f6; color: var(--ink); border: 1px solid var(--border);
-      border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
     .cart-btn {
       background: var(--red); color: #fff; border: 0; border-radius: 999px;
@@ -89,10 +87,7 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 12px; position: relative;
     }
-    .addon-section .card {
-      background: var(--addon-bg);
-      border-color: var(--addon-border);
-    }
+    .addon-section .card { background: var(--addon-bg); border-color: var(--addon-border); }
     .badge {
       position: absolute; top: 10px; left: 10px;
       background: var(--red); color: #fff; font-size: 0.78rem; font-weight: 800;
@@ -104,15 +99,40 @@
     }
     .title { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
     .desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 10px; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .price { font-weight: 800; color: var(--ink); }
     .add-btn {
       background: var(--gold); color: #111; border: 0; border-radius: 10px;
-      padding: 8px 14px; font-weight: 800; cursor: pointer;
+      padding: 9px 14px; font-weight: 800; cursor: pointer;
+    }
+    .confirm-btn {
+      background: var(--red); color: #fff; border: 0; border-radius: 10px;
+      padding: 9px 14px; font-weight: 800; cursor: pointer;
+    }
+    .confirm-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .wa-btn {
+      background: var(--green); color: #fff; border: 0; border-radius: 10px;
+      padding: 9px 14px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block;
     }
 
     .review-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
     .review-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none;
+      align-items: center; justify-content: center; z-index: 60; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 440px; background: #fff; border-radius: 18px;
+      padding: 18px; border: 1px solid var(--border);
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.92rem;
+    }
+    .err-msg { color: var(--red-dark); font-size: 0.84rem; font-weight: 700; margin-bottom: 8px; min-height: 20px; }
 
     .cart-drawer {
       position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none;
@@ -120,9 +140,17 @@
     }
     .cart-drawer.open { display: flex; }
     .cart-box {
-      width: 100%; max-height: 82vh; overflow-y: auto; background: #fff;
+      width: 100%; max-height: 88vh; overflow-y: auto; background: #fff;
       border-radius: 18px 18px 0 0; padding: 16px;
     }
+    .stepper {
+      display: flex; gap: 6px; margin-bottom: 12px; font-size: 0.78rem; font-weight: 800;
+    }
+    .step {
+      flex: 1; text-align: center; padding: 6px; border-radius: 8px;
+      background: #f3f4f6; color: var(--muted);
+    }
+    .step.active { background: var(--red); color: #fff; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
     .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
@@ -130,7 +158,7 @@
       background: #f9fafb; font-weight: 800; cursor: pointer;
     }
     .quick-addons {
-      margin-top: 14px; padding: 12px; border-radius: 12px;
+      margin-top: 12px; padding: 12px; border-radius: 12px;
       background: var(--addon-bg); border: 1px solid var(--addon-border);
     }
     .quick-addons-title { font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; }
@@ -139,9 +167,9 @@
       background: #fff; border: 1px solid var(--addon-border); border-radius: 999px;
       padding: 6px 12px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
     }
-    .checkout-note {
-      width: 100%; margin-top: 10px; padding: 10px; border-radius: 10px;
-      border: 1px solid var(--border); font-size: 0.9rem;
+    .sheet-box {
+      border: 2px dashed var(--border); border-radius: 14px; padding: 14px;
+      background: #fcfbfa; margin-top: 10px;
     }
     footer {
       text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 14px 32px;
@@ -149,19 +177,46 @@
 
     @media print {
       body * { visibility: hidden; }
-      #cart-drawer, #cart-drawer * { visibility: visible; }
-      #cart-drawer { position: static; background: none; display: block; }
-      .ghost-btn, .quick-addons, .add-btn, .qty-btn { display: none !important; }
+      #print-sheet, #print-sheet * { visibility: visible; }
+      #print-sheet {
+        position: fixed; inset: 0; background: #fff; padding: 20px;
+        display: block !important;
+      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <div class="modal-backdrop" id="customer-modal">
+    <div class="modal-card">
+      <h2 style="margin:0 0 6px;">أهلاً بك في مطعم مودي بروست</h2>
+      <p class="desc">اكتب اسمك الثلاثي ورقم التليفون أولاً ليظهرا في الشيت والواتساب.</p>
+      <div class="field">
+        <label for="cust-name-input">الاسم الثلاثي</label>
+        <input id="cust-name-input" type="text" placeholder="مثال: محمد هلال علي" />
+      </div>
+      <div class="field">
+        <label for="cust-phone-input">رقم التليفون</label>
+        <input id="cust-phone-input" type="tel" placeholder="مثال: 010xxxxxxxx" />
+      </div>
+      <div class="err-msg" id="cust-err"></div>
+      <div class="row">
+        <button class="ghost-btn" id="cust-cancel-btn" onclick="closeCustomerModal()" style="display:none;">إلغاء</button>
+        <button class="confirm-btn" style="flex:1;" onclick="saveCustomerInfo()">دخول وحفظ البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="no-print">
     <div class="top-bar">
-      <div class="brand">مطعم مودي بروست</div>
+      <div>
+        <div class="brand">مطعم مودي بروست</div>
+        <div class="customer-chip" id="customer-chip">العميل: —</div>
+      </div>
       <div class="header-actions">
+        <button class="ghost-btn" onclick="openCustomerModal(true)">تعديل البيانات</button>
         <button class="ghost-btn" onclick="switchView('orders')">الطلبات (<span id="orders-count">0</span>)</button>
-        <button class="cart-btn" onclick="toggleCart(true)">السلة (<span id="cart-count">0</span>)</button>
+        <button class="cart-btn" onclick="openCartFlow('cart')">السلة (<span id="cart-count">0</span>)</button>
       </div>
     </div>
     <div class="top-tab-bar">
@@ -171,43 +226,39 @@
     <nav class="tabs" id="tabs"></nav>
   </header>
 
-  <main id="app"></main>
+  <main id="app" class="no-print"></main>
 
-  <div class="cart-drawer" id="cart-drawer" onclick="if(event.target===this)toggleCart(false)">
+  <div class="cart-drawer no-print" id="cart-drawer" onclick="if(event.target===this)toggleCart(false)">
     <div class="cart-box">
       <div class="row" style="margin-bottom:10px;">
-        <h2 style="margin:0;">سلة الطلبات</h2>
-        <div style="display:flex;gap:8px;">
-          <button class="ghost-btn" onclick="window.print()">طباعة</button>
-          <button class="ghost-btn" onclick="toggleCart(false)">إغلاق</button>
-        </div>
+        <h2 style="margin:0;">إتمام الطلب والشيت</h2>
+        <button class="ghost-btn" onclick="toggleCart(false)">إغلاق</button>
       </div>
 
-      <div id="cart-items"></div>
-
-      <div class="quick-addons">
-        <div class="quick-addons-title">زوّد إضافة على طلبك</div>
-        <div class="quick-list" id="quick-addons"></div>
+      <div class="stepper">
+        <div class="step active" id="step-1">1. السلة</div>
+        <div class="step" id="step-2">2. رؤية العميل</div>
+        <div class="step" id="step-3">3. الشيت والواتساب</div>
       </div>
 
-      <input class="checkout-note" id="order-note" type="text" placeholder="ملاحظات إضافية (مثال: بدون شطة، زيادة تومية)..." />
-
-      <div class="row" style="margin-top:12px;">
-        <strong>الإجمالي: <span id="cart-total">0</span> ج.م</strong>
-        <div style="display:flex;gap:8px;">
-          <button class="ghost-btn" onclick="clearCart()">تفريغ</button>
-          <button class="add-btn" onclick="submitOrder()">تأكيد الطلب</button>
-        </div>
-      </div>
+      <div id="flow-content"></div>
     </div>
   </div>
 
-  <footer>© 2026 مطعم مودي بروست — جميع الحقوق محفوظة</footer>
+  <div id="print-sheet" style="display:none;"></div>
+
+  <footer class="no-print">© 2026 مطعم مودي بروست — جميع الحقوق محفوظة | هاتف المطعم: 01092648406</footer>
 
   <script>
+    const RESTAURANT_WHATSAPP = "201092648406";
+    const RESTAURANT_PHONE_DISPLAY = "01092648406";
+    let allowCustomerWhatsApp = false;
+
     const STORAGE_KEYS = {
       cart: "mody_broast_cart_v1",
-      orders: "mody_broast_orders_v1"
+      orders: "mody_broast_orders_v1",
+      customer: "mody_broast_customer_v1",
+      reviews: "mody_broast_reviews_v1"
     };
 
     const CATEGORIES = [
@@ -220,55 +271,21 @@
     ];
 
     const OFFERS = [
-      {
-        id: "offer-saver",
-        name: "عرض التوفير + كانز بيبسي",
-        desc: "2 قطعة بروست + أرز ريزو + بطاطس + تومية + كانز بيبسي",
-        price: 145,
-        img: "./images/offer-saver.jpg",
-        active: true,
-        showBadge: true,
-        startDate: "",
-        endDate: ""
-      },
-      {
-        id: "offer-friends",
-        name: "عرض الصحاب + 2 كانز متنوع",
-        desc: "8 قطع بروست + 2 بطاطس + 2 كول سلو + 2 تومية + 2 كانز",
-        price: 320,
-        img: "./images/offer-friends.jpg",
-        active: true,
-        showBadge: true,
-        startDate: "",
-        endDate: ""
-      },
-      {
-        id: "offer-family",
-        name: "عرض العيلة + 4 كانزات",
-        desc: "16 قطعة بروست + 4 بطاطس + 4 أرز + 4 تومية + 4 كانزات",
-        price: 590,
-        img: "./images/offer-family.jpg",
-        active: true,
-        showBadge: true,
-        startDate: "",
-        endDate: ""
-      }
+      { id: "offer-saver", name: "عرض التوفير + كانز بيبسي", desc: "2 قطعة بروست + أرز ريزو + بطاطس + تومية + كانز بيبسي", price: 145, img: "./images/offer-saver.jpg", active: true, showBadge: true, startDate: "", endDate: "" },
+      { id: "offer-friends", name: "عرض الصحاب + 2 كانز متنوع", desc: "8 قطع بروست + 2 بطاطس + 2 كول سلو + 2 تومية + 2 كانز", price: 320, img: "./images/offer-friends.jpg", active: true, showBadge: true, startDate: "", endDate: "" },
+      { id: "offer-family", name: "عرض العيلة + 4 كانزات", desc: "16 قطعة بروست + 4 بطاطس + 4 أرز + 4 تومية + 4 كانزات", price: 590, img: "./images/offer-family.jpg", active: true, showBadge: true, startDate: "", endDate: "" }
     ];
 
     const MENU = [
       { id: "b3", cat: "broast", name: "وجبة بروست فردي (3 قطع)", desc: "3 قطع دجاج بروست + بطاطس + كول سلو + تومية + خبز", price: 135, img: "./images/broast-3.jpg" },
       { id: "b5", cat: "broast", name: "وجبة بروست دبل (5 قطع)", desc: "5 قطع دجاج بروست + بطاطس + كول سلو + تومية + خبز", price: 210, img: "./images/broast-5.jpg" },
-
       { id: "s-zinger", cat: "sandwiches", name: "ساندوتش زنجر", desc: "صدور مقرمشة + جبنة + خس + مايونيز حار", price: 85, img: "./images/zinger.jpg" },
       { id: "s-twister", cat: "sandwiches", name: "ساندوتش تويستر", desc: "ستريبس مقرمش ملفوف في خبز تورتيلا", price: 80, img: "./images/twister.jpg" },
-
       { id: "g-kofta", cat: "grills", name: "ربع كيلو كفتة مشوية", desc: "كفتة على الفحم + طحينة + خبز", price: 130, img: "./images/kofta.jpg" },
       { id: "g-hawawshi", cat: "grills", name: "حواوشي مودي مخصوص", desc: "دبل لحمة + جبنة + فلفل ألوان", price: 110, img: "./images/hawawshi.jpg" },
-
       { id: "a-rice", cat: "addons", name: "أرز ريزو", desc: "إضافة أرز متبل", price: 35, img: "./images/rice.jpg" },
       { id: "a-fries", cat: "addons", name: "بطاطس محمرة", desc: "إضافة بطاطس مقرمشة", price: 30, img: "./images/fries.jpg" },
       { id: "a-combo", cat: "addons", name: "تومية وكول سلو وطحينة", desc: "إضافات طازجة", price: 25, img: "./images/addons.jpg" },
-
       { id: "d-water", cat: "drinks", name: "مياة معدنية", desc: "زجاجة مياه باردة", price: 10, img: "./images/water.jpg" },
       { id: "d-pepsi", cat: "drinks", name: "كانز بيبسي", desc: "كانز بارد", price: 20, img: "./images/pepsi.jpg" },
       { id: "d-fury", cat: "drinks", name: "كانز فيوري", desc: "كانز بارد", price: 22, img: "./images/fury.jpg" },
@@ -277,7 +294,7 @@
       { id: "d-mirinda", cat: "drinks", name: "كانز ميرندا برتقال", desc: "كانز بارد", price: 20, img: "./images/mirinda.jpg" }
     ];
 
-    const REVIEWS = [
+    const DEFAULT_REVIEWS = [
       { name: "أحمد محمود", rating: "★★★★★", comment: "البروست مقرمش جداً والتومية ممتازة، وعرض التوفير مناسب." },
       { name: "سارة حسن", rating: "★★★★★", comment: "إضافة الرز والبطاطس لوحدهم سهّلت الطلب جداً." },
       { name: "كريم عادل", rating: "★★★★☆", comment: "التوصيل سريع والمشروبات وصلت باردة." }
@@ -285,8 +302,16 @@
 
     let activeView = "menu";
     let activeTab = "all";
+    let flowStage = "cart";
+    let draftNote = "";
+    let draftRating = "★★★★★";
+    let draftOpinion = "";
+    let activeSheetOrder = null;
+
     let cart = loadJSON(STORAGE_KEYS.cart, []);
     let orders = loadJSON(STORAGE_KEYS.orders, []);
+    let customer = loadJSON(STORAGE_KEYS.customer, null);
+    let reviews = loadJSON(STORAGE_KEYS.reviews, DEFAULT_REVIEWS);
 
     function loadJSON(key, fallback) {
       try {
@@ -301,7 +326,46 @@
       try {
         localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
         localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+        localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviews));
+        if (customer) localStorage.setItem(STORAGE_KEYS.customer, JSON.stringify(customer));
       } catch {}
+    }
+
+    function openCustomerModal(allowCancel = false) {
+      document.getElementById("cust-name-input").value = customer?.name || "";
+      document.getElementById("cust-phone-input").value = customer?.phone || "";
+      document.getElementById("cust-err").textContent = "";
+      document.getElementById("cust-cancel-btn").style.display = allowCancel ? "inline-block" : "none";
+      document.getElementById("customer-modal").classList.add("open");
+    }
+
+    function closeCustomerModal() {
+      document.getElementById("customer-modal").classList.remove("open");
+    }
+
+    function saveCustomerInfo() {
+      const name = document.getElementById("cust-name-input").value.trim();
+      const phone = document.getElementById("cust-phone-input").value.trim();
+      const words = name.split(/\s+/).filter(Boolean);
+      if (words.length < 3) {
+        document.getElementById("cust-err").textContent = "من فضلك اكتب الاسم الثلاثي كاملاً.";
+        return;
+      }
+      const digits = phone.replace(/\D/g, "");
+      if (digits.length < 10) {
+        document.getElementById("cust-err").textContent = "من فضلك اكتب رقم تليفون صحيح.";
+        return;
+      }
+      customer = { name, phone: digits };
+      saveState();
+      updateCustomerChip();
+      closeCustomerModal();
+      renderFlow();
+    }
+
+    function updateCustomerChip() {
+      const el = document.getElementById("customer-chip");
+      el.textContent = customer ? `العميل: ${customer.name} — ${customer.phone}` : "العميل: غير مسجل";
     }
 
     function isOfferVisible(offer) {
@@ -350,14 +414,6 @@
       `;
     }
 
-    function renderQuickAddons() {
-      const quickIds = ["a-rice", "a-fries", "a-combo", "d-water"];
-      const items = MENU.filter(m => quickIds.includes(m.id));
-      document.getElementById("quick-addons").innerHTML = items.map(i =>
-        `<button class="quick-btn" onclick='addToCart(${JSON.stringify(i.id)}, ${JSON.stringify(i.name)}, ${i.price})'>+ ${i.name} (${i.price} ج.م)</button>`
-      ).join("");
-    }
-
     function renderApp() {
       const app = document.getElementById("app");
 
@@ -366,7 +422,7 @@
           <section>
             <div class="section-head"><h2>آراء العملاء</h2></div>
             <div class="grid two-col">
-              ${REVIEWS.map(r => `
+              ${reviews.map(r => `
                 <article class="review-card">
                   <div class="review-top"><span>${r.name}</span><span>${r.rating}</span></div>
                   <div class="desc" style="margin:0;">${r.comment}</div>
@@ -386,15 +442,19 @@
               <button class="ghost-btn" onclick="switchView('menu')">العودة للمنيو</button>
             </div>
             <div class="grid">
-              ${orders.length ? orders.map(o => `
+              ${orders.length ? orders.map((o, idx) => `
                 <article class="card">
                   <div class="row" style="margin-bottom:6px;">
                     <strong>طلب #${o.id}</strong>
                     <span class="section-note">${o.date}</span>
                   </div>
+                  <div class="desc">${o.customer.name} — ${o.customer.phone}</div>
                   <div class="desc">${o.items.map(i => `${i.name} × ${i.qty}`).join("، ")}</div>
-                  ${o.note ? `<div class="section-note" style="margin-bottom:6px;">ملاحظة: ${o.note}</div>` : ""}
-                  <strong>الإجمالي: ${o.total} ج.م</strong>
+                  ${o.opinion ? `<div class="section-note" style="margin-bottom:6px;">رأي العميل (${o.rating}): ${o.opinion}</div>` : ""}
+                  <div class="row">
+                    <strong>الإجمالي: ${o.total} ج.م</strong>
+                    <button class="ghost-btn" onclick="openSavedSheet(${idx})">فتح الشيت والواتساب</button>
+                  </div>
                 </article>
               `).join("") : `<div class="card desc">لا توجد طلبات مسجلة حتى الآن.</div>`}
             </div>
@@ -407,7 +467,7 @@
         <div class="banner hero-gradient">
           <div>
             <h1>عروض اليوم والمنيو الكامل</h1>
-            <p>اطلب عرضك أو وجبتك، وزوّد الإضافات والمياه بضغطة واحدة.</p>
+            <p>أضف طلبك، أكّد، راجع رأيك، ثم اطبع الشيت وأرسله على واتساب.</p>
           </div>
           <span class="banner-pill">تحديث مباشر</span>
         </div>
@@ -434,11 +494,13 @@
     }
 
     function addToCart(id, name, price) {
+      if (!customer) { openCustomerModal(false); return; }
       const found = cart.find(x => x.id === id);
       if (found) found.qty += 1;
       else cart.push({ id, name, price, qty: 1 });
       saveState();
-      renderCart();
+      renderCounts();
+      if (document.getElementById("cart-drawer").classList.contains("open")) renderFlow();
     }
 
     function changeQty(id, delta) {
@@ -447,65 +509,247 @@
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       saveState();
-      renderCart();
+      renderCounts();
+      renderFlow();
     }
 
-    function renderCart() {
+    function renderCounts() {
       const count = cart.reduce((s, x) => s + x.qty, 0);
-      const total = cart.reduce((s, x) => s + x.qty * x.price, 0);
       document.getElementById("cart-count").textContent = count;
       document.getElementById("orders-count").textContent = orders.length;
-      document.getElementById("cart-total").textContent = total;
-      document.getElementById("cart-items").innerHTML = cart.length
-        ? cart.map(x => `
-            <div class="cart-item">
-              <div>
-                <strong>${x.name}</strong>
-                <div class="section-note">${x.price * x.qty} ج.م</div>
-              </div>
-              <div class="qty-controls">
-                <button class="qty-btn" onclick="changeQty('${x.id}', -1)">-</button>
-                <span>${x.qty}</span>
-                <button class="qty-btn" onclick="changeQty('${x.id}', 1)">+</button>
-              </div>
-            </div>
-          `).join("")
-        : `<div class="desc">السلة فارغة</div>`;
+    }
+
+    function openCartFlow(stage = "cart") {
+      if (!customer) { openCustomerModal(false); return; }
+      flowStage = stage;
+      document.getElementById("cart-drawer").classList.add("open");
+      renderFlow();
     }
 
     function toggleCart(open) {
       document.getElementById("cart-drawer").classList.toggle("open", open);
     }
 
-    function clearCart() {
-      cart.length = 0;
-      saveState();
-      renderCart();
+    function updateStepper() {
+      const idx = flowStage === "cart" ? 1 : flowStage === "review" ? 2 : 3;
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`step-${n}`).classList.toggle("active", n === idx);
+      });
     }
 
-    function submitOrder() {
-      if (!cart.length) return;
+    function buildWhatsAppText(order) {
+      const lines = [
+        `مطعم مودي بروست — طلب #${order.id}`,
+        `هاتف المطعم: ${RESTAURANT_PHONE_DISPLAY}`,
+        `العميل: ${order.customer.name}`,
+        `التليفون: ${order.customer.phone}`,
+        `التاريخ: ${order.date}`,
+        `الأصناف:`,
+        ...order.items.map(i => `- ${i.name} × ${i.qty} = ${i.price * i.qty} ج.م`),
+        `الإجمالي: ${order.total} ج.م`
+      ];
+      if (order.note) lines.push(`ملاحظات: ${order.note}`);
+      if (order.opinion) lines.push(`رأي العميل (${order.rating}): ${order.opinion}`);
+      return encodeURIComponent(lines.join("\n"));
+    }
+
+    function renderFlow() {
+      updateStepper();
+      const box = document.getElementById("flow-content");
       const total = cart.reduce((s, x) => s + x.qty * x.price, 0);
-      const note = document.getElementById("order-note").value.trim();
-      orders.unshift({
+      const quickIds = ["a-rice", "a-fries", "a-combo", "d-water"];
+      const quickItems = MENU.filter(m => quickIds.includes(m.id));
+
+      if (flowStage === "cart") {
+        box.innerHTML = `
+          <div class="desc">العميل: <strong>${customer?.name || "—"}</strong> | التليفون: <strong>${customer?.phone || "—"}</strong></div>
+          ${cart.length ? cart.map(x => `
+            <div class="cart-item">
+              <div><strong>${x.name}</strong><div class="section-note">${x.price * x.qty} ج.م</div></div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty('${x.id}', -1)">-</button>
+                <span>${x.qty}</span>
+                <button class="qty-btn" onclick="changeQty('${x.id}', 1)">+</button>
+              </div>
+            </div>
+          `).join("") : `<div class="desc">السلة فارغة. أضف أصنافاً من المنيو أو الإضافات السريعة.</div>`}
+
+          <div class="quick-addons">
+            <div class="quick-addons-title">زوّد إضافة على طلبك</div>
+            <div class="quick-list">
+              ${quickItems.map(i => `<button class="quick-btn" onclick='addToCart(${JSON.stringify(i.id)}, ${JSON.stringify(i.name)}, ${i.price})'>+ ${i.name} (${i.price} ج.م)</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="draft-note-input">ملاحظات على الطلب</label>
+            <input id="draft-note-input" type="text" value="${draftNote.replace(/"/g, "&quot;")}" placeholder="مثال: بدون شطة، زيادة تومية..." oninput="draftNote=this.value" />
+          </div>
+
+          <div class="row">
+            <strong>الإجمالي: ${total} ج.م</strong>
+            <div style="display:flex;gap:8px;">
+              <button class="ghost-btn" onclick="cart=[];saveState();renderCounts();renderFlow();">تفريغ</button>
+              <button class="confirm-btn" ${!cart.length ? "disabled" : ""} onclick="flowStage='review';renderFlow();">تأكيد الطلب</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (flowStage === "review") {
+        box.innerHTML = `
+          <div class="card" style="margin-bottom:12px;">
+            <div class="title">رؤية العميل ومراجعة الطلب</div>
+            <div class="desc">الاسم الثلاثي: <strong>${customer.name}</strong> — رقم التليفون: <strong>${customer.phone}</strong></div>
+            ${cart.map(x => `<div class="row" style="padding:4px 0;"><span>${x.name} × ${x.qty}</span><strong>${x.price * x.qty} ج.م</strong></div>`).join("")}
+            ${draftNote ? `<div class="section-note" style="margin-top:6px;">ملاحظات: ${draftNote}</div>` : ""}
+            <hr style="border:0;border-top:1px solid var(--border);margin:8px 0;" />
+            <div class="row"><strong>الإجمالي</strong><strong>${total} ج.م</strong></div>
+          </div>
+
+          <div class="field">
+            <label for="rating-select">تقييمك للطلب</label>
+            <select id="rating-select" onchange="draftRating=this.value">
+              <option value="★★★★★" ${draftRating==="★★★★★"?"selected":""}>★★★★★ ممتاز</option>
+              <option value="★★★★☆" ${draftRating==="★★★★☆"?"selected":""}>★★★★☆ جيد جداً</option>
+              <option value="★★★☆☆" ${draftRating==="★★★☆☆"?"selected":""}>★★★☆☆ مقبول</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="opinion-input">رأي العميل قبل تأكيد الشيت</label>
+            <textarea id="opinion-input" rows="2" placeholder="اكتب رأيك في الخدمة أو الأكل..." oninput="draftOpinion=this.value">${draftOpinion}</textarea>
+          </div>
+
+          <div class="row">
+            <button class="ghost-btn" onclick="flowStage='cart';renderFlow();">تعديل الطلب</button>
+            <button class="confirm-btn" onclick="finalizeOrderToSheet()">تأكيد الطلب</button>
+          </div>
+        `;
+        return;
+      }
+
+      const o = activeSheetOrder;
+      if (!o) return;
+      const encoded = buildWhatsAppText(o);
+      const rawDigits = o.customer.phone.replace(/\D/g, "");
+      const customerPhoneDigits = rawDigits.startsWith("20")
+        ? rawDigits
+        : `2${rawDigits.replace(/^0+/, "")}`;
+
+      box.innerHTML = `
+        <div class="sheet-box">
+          <div class="row" style="margin-bottom:6px;">
+            <strong>شيت طلب #${o.id}</strong>
+            <span class="section-note">${o.date}</span>
+          </div>
+          <div class="desc" style="margin-bottom:6px;">
+            الاسم الثلاثي: <strong>${o.customer.name}</strong><br/>
+            رقم التليفون: <strong>${o.customer.phone}</strong>
+          </div>
+          ${o.items.map(i => `<div class="row" style="padding:3px 0;"><span>${i.name} × ${i.qty}</span><strong>${i.price * i.qty} ج.م</strong></div>`).join("")}
+          ${o.note ? `<div class="section-note" style="margin-top:6px;">ملاحظات: ${o.note}</div>` : ""}
+          ${o.opinion ? `<div class="section-note" style="margin-top:6px;">رأي العميل (${o.rating}): ${o.opinion}</div>` : ""}
+          <hr style="border:0;border-top:1px solid var(--border);margin:8px 0;" />
+          <div class="row"><strong>الإجمالي النهائي</strong><strong>${o.total} ج.م</strong></div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <button class="confirm-btn" onclick="printSheet(activeSheetOrder)">طباعة الشيت</button>
+          <button class="ghost-btn" onclick="editOrderFromSheet()">تعديل الطلب</button>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/${RESTAURANT_WHATSAPP}?text=${encoded}">واتساب المطعم (${RESTAURANT_PHONE_DISPLAY})</a>
+          <button class="ghost-btn" onclick="allowCustomerWhatsApp = !allowCustomerWhatsApp; renderFlow();">
+            ${allowCustomerWhatsApp ? "إلغاء السماح للعميل" : "السماح بالإرسال للعميل"}
+          </button>
+        </div>
+
+        <div class="row" style="margin-top:8px;">
+          ${
+            allowCustomerWhatsApp
+              ? `<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/${customerPhoneDigits}?text=${encoded}">إرسال واتساب للعميل</a>`
+              : `<button class="ghost-btn" disabled style="opacity:.55;cursor:not-allowed;">إرسال واتساب للعميل (مقفول لحين التأكيد)</button>`
+          }
+        </div>
+      `;
+    }
+
+    function finalizeOrderToSheet() {
+      const total = cart.reduce((s, x) => s + x.qty * x.price, 0);
+      const order = {
         id: Math.floor(1000 + Math.random() * 9000),
         date: new Date().toLocaleString("ar-EG"),
+        customer: { ...customer },
         items: cart.map(x => ({ ...x })),
-        note,
+        note: draftNote.trim(),
+        rating: draftRating,
+        opinion: draftOpinion.trim(),
         total
-      });
-      cart.length = 0;
-      document.getElementById("order-note").value = "";
+      };
+      orders.unshift(order);
+      if (order.opinion) {
+        reviews.unshift({ name: order.customer.name, rating: order.rating, comment: order.opinion });
+      }
+      activeSheetOrder = order;
+      allowCustomerWhatsApp = false;
+      cart = [];
+      draftNote = "";
+      draftOpinion = "";
       saveState();
-      renderCart();
-      toggleCart(false);
-      switchView("orders");
+      renderCounts();
+      renderApp();
+      flowStage = "sheet";
+      renderFlow();
     }
 
+    function editOrderFromSheet() {
+      if (!activeSheetOrder) { flowStage = "cart"; renderFlow(); return; }
+      cart = activeSheetOrder.items.map(x => ({ ...x }));
+      draftNote = activeSheetOrder.note || "";
+      draftOpinion = activeSheetOrder.opinion || "";
+      draftRating = activeSheetOrder.rating || "★★★★★";
+      orders = orders.filter(o => o.id !== activeSheetOrder.id);
+      allowCustomerWhatsApp = false;
+      saveState();
+      renderCounts();
+      renderApp();
+      flowStage = "cart";
+      renderFlow();
+    }
+
+    function openSavedSheet(index) {
+      activeSheetOrder = orders[index];
+      allowCustomerWhatsApp = false;
+      flowStage = "sheet";
+      document.getElementById("cart-drawer").classList.add("open");
+      renderFlow();
+    }
+
+    function printSheet(order) {
+      if (!order) return;
+      const sheet = document.getElementById("print-sheet");
+      sheet.innerHTML = `
+        <h2 style="margin:0 0 6px;">مطعم مودي بروست — شيت طلب #${order.id}</h2>
+        <p style="margin:0 0 4px;"><strong>هاتف المطعم:</strong> ${RESTAURANT_PHONE_DISPLAY}</p>
+        <p style="margin:0 0 4px;"><strong>الاسم الثلاثي:</strong> ${order.customer.name}</p>
+        <p style="margin:0 0 10px;"><strong>رقم التليفون:</strong> ${order.customer.phone} | <strong>التاريخ:</strong> ${order.date}</p>
+        <hr/>
+        ${order.items.map(i => `<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>${i.name} × ${i.qty}</span><strong>${i.price * i.qty} ج.م</strong></div>`).join("")}
+        <hr/>
+        <div style="display:flex;justify-content:space-between;font-size:1.1rem;"><strong>الإجمالي</strong><strong>${order.total} ج.م</strong></div>
+        ${order.note ? `<p style="margin-top:8px;"><strong>ملاحظات:</strong> ${order.note}</p>` : ""}
+        ${order.opinion ? `<p style="margin-top:6px;"><strong>رأي العميل (${order.rating}):</strong> ${order.opinion}</p>` : ""}
+      `;
+      window.print();
+    }
+
+    updateCustomerChip();
     renderTabs();
     renderApp();
-    renderQuickAddons();
-    renderCart();
+    renderCounts();
+    if (!customer) openCustomerModal(false);
   </script>
 </body>
-</html> 
+</html>   
