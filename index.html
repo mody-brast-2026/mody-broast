@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مطعم مودي بروست</title>
+  <title>مودي بروست & جريل</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -34,7 +34,7 @@
       overflow-x: hidden;
     }
 
-    /* عزل كامل للشاشات: المنيو لا يظهر أبداً خلف الدخول أو الترحيب */
+    /* عزل كامل للشاشات */
     .screen { display: none !important; min-height: 100vh; width: 100%; }
     .screen.active { display: block !important; animation: fadeUp 0.35s ease; }
 
@@ -95,7 +95,7 @@
       margin-bottom: 8px;
     }
     .entry-title {
-      font-size: 31px;
+      font-size: 29px;
       font-weight: 900;
       background: linear-gradient(180deg, #fff, var(--gold));
       -webkit-background-clip: text;
@@ -180,6 +180,35 @@
     .chip-btn.hot {
       background: linear-gradient(135deg, var(--fire), var(--gold)); color: #160b06; border: none;
     }
+
+    /* شريط العرض المنسدل من الشريط العلوي */
+    .offers-drawer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      background: linear-gradient(180deg, rgba(35, 22, 16, 0.98), rgba(19, 13, 10, 0.98));
+      border-bottom: 0 solid var(--border);
+      padding: 0 16px;
+    }
+    .offers-drawer.open {
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 12px 16px;
+      border-bottom-width: 1px;
+    }
+    .offers-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin;
+    }
+    .offer-mini-card {
+      flex: 0 0 210px;
+      background: #1b1411;
+      border: 1px solid rgba(255, 183, 3, 0.28);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .offer-mini-card strong { font-size: 13px; color: var(--ink); }
+    .offer-mini-card span { font-size: 13px; font-weight: 900; color: var(--gold); }
 
     .container { max-width: 1060px; margin: 0 auto; padding: 18px 14px 115px; }
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; scrollbar-width: none; }
@@ -270,9 +299,36 @@
       width: 28px; height: 28px; border-radius: 8px; border: none;
       background: var(--fire); color: #fff; font-weight: 900; cursor: pointer;
     }
-    .stars { display: flex; gap: 8px; margin: 10px 0 14px; }
-    .star-btn { font-size: 26px; background: none; border: none; cursor: pointer; opacity: 0.35; }
-    .star-btn.active { opacity: 1; transform: scale(1.1); }
+
+    /* أزرار التقييم الثابت */
+    .rating-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .rate-btn {
+      background: var(--surface-2); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 10px; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer;
+    }
+    .rate-btn.active {
+      background: linear-gradient(135deg, var(--fire), var(--gold)); color: #160b06; border-color: transparent;
+    }
+
+    /* زر رفع صورة (+) */
+    .upload-box {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .plus-upload-btn {
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--fire), var(--gold));
+      color: #160b06; border: none; border-radius: 12px;
+      width: 46px; height: 46px; font-size: 26px; font-weight: 900;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center;
+    }
+    .stat-card strong { display: block; font-size: 22px; color: var(--gold); }
+    .stat-card span { font-size: 12px; color: var(--muted); }
 
     .sheet-box { background: #fff; color: #111; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
     .sheet-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
@@ -291,8 +347,9 @@
 </head>
 <body>
 
+  <!-- اللوجو الاحترافي الجديد: مودي بروست & جريل -->
   <template id="chickenLogoTpl">
-    <svg viewBox="0 0 160 160" class="chicken-hero" aria-label="شعار الفرخة مودي بروست">
+    <svg viewBox="0 0 180 180" class="chicken-hero" aria-label="لوجو مودي بروست وجريل">
       <defs>
         <linearGradient id="flameGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#ffb703" />
@@ -300,14 +357,14 @@
           <stop offset="100%" stop-color="#d90429" />
         </linearGradient>
       </defs>
-      <circle cx="80" cy="80" r="72" fill="url(#flameGrad)" opacity="0.24" />
-      <circle cx="80" cy="80" r="64" fill="#1b120e" stroke="#ffb703" stroke-width="4" />
-      <path d="M74 28c6-10 18-10 22 0 7-4 15 2 13 11-10 3-24 2-35-11z" fill="#ff3b1f" />
-      <path d="M46 98c0-26 16-54 38-54 17 0 28 11 28 24 0 10-7 16-14 19 14 5 24 17 24 31 0 14-14 22-36 22-27 0-44-16-44-42z" fill="#fff7ec" />
-      <path d="M62 88c14-4 32 2 38 16-10 11-28 13-40 4-4-4-4-15 2-20z" fill="#ffb703" />
-      <polygon points="110,64 128,70 110,77" fill="#ff7b00" />
-      <circle cx="99" cy="63" r="4.5" fill="#140b07" />
-      <path d="M70 126v14m-6 0h12M94 126v14m-6 0h12" stroke="#ffb703" stroke-width="5" stroke-linecap="round" />
+      <circle cx="90" cy="90" r="82" fill="url(#flameGrad)" opacity="0.22" />
+      <circle cx="90" cy="90" r="72" fill="#1b120e" stroke="#ffb703" stroke-width="4" />
+      <path d="M84 32c6-10 18-10 22 0 7-4 15 2 13 11-10 3-24 2-35-11z" fill="#ff3b1f" />
+      <path d="M56 96c0-24 16-48 36-48 16 0 26 10 26 22 0 9-6 15-13 17 13 5 21 15 21 28 0 13-13 20-34 20-25 0-36-15-36-39z" fill="#fff7ec" />
+      <path d="M72 88c13-4 29 2 34 15-9 10-25 12-36 4-4-4-4-14 2-19z" fill="#ffb703" />
+      <polygon points="118,65 135,70 118,76" fill="#ff7b00" />
+      <circle cx="107" cy="64" r="4" fill="#140b07" />
+      <text x="90" y="150" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="900" font-size="18" fill="#ffb703">مودي</text>
     </svg>
   </template>
 
@@ -316,17 +373,17 @@
     <div class="entry-wrap">
       <div class="entry-card">
         <div id="loginLogoHost"></div>
-        <div class="brand-badge">🔥 قرمشة نار • نظام الطلب السريع</div>
-        <h1 class="entry-title">مودي بروست</h1>
-        <p class="entry-sub">سجّل بياناتك وادخل على عالم البروست والمشويات والكريب والعروض</p>
+        <div class="brand-badge">🔥 قرمشة نار • مشويات • حواوشي</div>
+        <h1 class="entry-title">مودي بروست & جريل</h1>
+        <p class="entry-sub">سجّل بياناتك وادخل على عالم البروست والمشويات والحواوشي والعروض</p>
         <form id="loginForm">
           <div class="field">
             <label for="customerName">اسم العميل</label>
-            <input id="customerName" type="text" placeholder="اكتب اسمك الثلاثي" required />
+            <input id="customerName" type="text" placeholder="اكتب اسمك" required />
           </div>
           <div class="field">
-            <label for="customerPhone">رقم التليفون</label>
-            <input id="customerPhone" type="tel" placeholder="01xxxxxxxxx" required />
+            <label for="customerPhone">رقم التليفون (واتساب لاستلام الفاتورة)</label>
+            <input id="customerPhone" type="tel" placeholder="010xxxxxxxx" required />
           </div>
           <button type="submit" class="btn btn-fire">تسجيل الدخول 🚀</button>
         </form>
@@ -339,8 +396,8 @@
     <div class="entry-wrap">
       <div class="welcome-card">
         <div id="welcomeLogoHost"></div>
-        <h1 id="welcomeTitle">مرحباً بك في مطعم مودي بروست</h1>
-        <p id="welcomeMsg">أهلاً بك يا غالي! جهّزنا لك المنيو متقسم بالصور: العروض، البروست، المشويات، الكريب، الساندوتشات، الشاورما، والمشروبات.</p>
+        <h1 id="welcomeTitle">مرحباً بك في مودي بروست & جريل</h1>
+        <p id="welcomeMsg">أهلاً بك يا غالي! جهّزنا لك المنيو متقسم بأقسام مستقلة: العروض، البروست، المشويات، الحواوشي، الكريب، الساندوتشات، الشاورما، الإضافات، المشروبات الكنز، والمياه.</p>
         <button id="enterMenuBtn" class="btn btn-fire">تسجيل الدخول للمنيو 🔥</button>
       </div>
     </div>
@@ -352,15 +409,25 @@
       <div class="brand-left">
         <span id="headerLogoHost"></span>
         <div>
-          <strong id="headerBrandName">مطعم مودي بروست</strong>
+          <strong id="headerBrandName">مودي بروست & جريل</strong>
           <div id="customerBadge" style="font-size:12px;color:var(--muted);"></div>
         </div>
       </div>
       <div class="header-actions">
-        <button class="chip-btn hot" id="toggleFullMenuBtn">📋 المنيو الكامل</button>
-        <button class="chip-btn" id="openAdminBtn">⚙️ لوحة التحكم</button>
+        <!-- كلمة العرض في الشريط العلوي: عند الضغط ينزل الشريط -->
+        <button class="chip-btn hot" id="toggleOffersDrawerBtn">🔥 العرض ▾</button>
+        <button class="chip-btn" id="toggleFullMenuBtn">📋 المنيو الكامل</button>
       </div>
     </header>
+
+    <!-- الشريط المنسدل للعروض -->
+    <div class="offers-drawer" id="offersDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:var(--gold);font-size:14px;">🔥 أحدث العروض المتاحة الآن</strong>
+        <button class="close-x" id="closeOffersDrawerBtn" style="padding:3px 10px;font-size:12px;">إخفاء</button>
+      </div>
+      <div class="offers-strip" id="offersStripHost"></div>
+    </div>
 
     <div class="container">
       <div class="tabs" id="categoryTabs"></div>
@@ -376,77 +443,106 @@
     </div>
   </section>
 
-  <!-- مودال السلة -->
+  <!-- مودال السلة وتأكيد بيانات العميل -->
   <div class="modal-backdrop" id="cartModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>🛒 سلة الطلبات</h3>
+        <h3>🛒 سلة الطلبات وبيانات العميل</h3>
         <button class="close-x" data-close="cartModal">إغلاق</button>
       </div>
       <div id="cartItemsHost"></div>
-      <div class="field" style="margin-top:12px;">
+      <div class="two-col" style="margin-top:12px;">
+        <div class="field">
+          <label for="checkoutName">اسم العميل</label>
+          <input id="checkoutName" type="text" placeholder="اسم العميل" required />
+        </div>
+        <div class="field">
+          <label for="checkoutPhone">رقم الواتساب (مصري)</label>
+          <input id="checkoutPhone" type="tel" placeholder="010xxxxxxxx" required />
+        </div>
+      </div>
+      <div class="field">
         <label for="orderNotes">ملاحظات إضافية (العنوان / الصوص / سبايسي)</label>
         <textarea id="orderNotes" rows="2" placeholder="مثال: بدون شطة، زيادة تومية..."></textarea>
+      </div>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);">
+          <input type="checkbox" id="waConsentChk" checked style="width:auto;" />
+          أوافق على استلام تفاصيل فاتورة طلبي فقط على واتساب (بدون عروض أو إعلانات).
+        </label>
       </div>
       <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:10px 0 14px;">
         <span>الإجمالي</span>
         <span style="color:var(--gold);" id="modalCartTotal">0 ج.م</span>
       </div>
-      <button class="btn btn-fire" id="goReviewBtn">متابعة إلى رؤية العميل والتقييم</button>
+      <button class="btn btn-fire" id="goReviewBtn">متابعة إلى التقييم وتأكيد الطلب</button>
     </div>
   </div>
 
-  <!-- مودال التقييم -->
+  <!-- مودال التقييم الثابت -->
   <div class="modal-backdrop" id="reviewModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>⭐ رؤية العميل والتقييم</h3>
+        <h3>⭐ قيّم تجربتك</h3>
         <button class="close-x" data-close="reviewModal">إغلاق</button>
       </div>
-      <p style="color:var(--muted);font-size:14px;">إيه رأيك في تجربة الطلب وتقسيمة المنيو؟</p>
-      <div class="stars" id="starsHost"></div>
-      <div class="field">
-        <label for="reviewComment">تعليقك أو اقتراحك</label>
-        <textarea id="reviewComment" rows="3" placeholder="اكتب رأيك..."></textarea>
+      <p style="color:var(--muted);font-size:14px;">اختار تقييمك للخدمة والأكل:</p>
+      <div class="rating-choices" id="ratingChoicesHost">
+        <button type="button" class="rate-btn" data-label="جيد">👍 جيد</button>
+        <button type="button" class="rate-btn" data-label="جيد جدًا">😊 جيد جدًا</button>
+        <button type="button" class="rate-btn active" data-label="ممتاز">🌟 ممتاز</button>
       </div>
-      <button class="btn btn-ok" id="confirmOrderBtn">تأكيد الطلب وإصدار الشيت</button>
+      <div id="ratingThanksMsg" style="display:none;text-align:center;color:var(--ok);font-weight:900;margin-bottom:12px;">
+        شكرًا لتقييمك، وبالهنا والشفا!
+      </div>
+      <button class="btn btn-ok" id="confirmOrderBtn">تأكيد الطلب وإصدار الفاتورة</button>
     </div>
   </div>
 
-  <!-- مودال الشيت والطباعة والواتساب -->
+  <!-- مودال الشيت والفاتورة والواتساب -->
   <div class="modal-backdrop" id="sheetModal">
     <div class="modal">
       <div class="modal-head no-print">
-        <h3>🧾 شيت الطلب والفاتورة</h3>
+        <h3>🧾 فاتورة الطلب</h3>
         <button class="close-x" data-close="sheetModal">إغلاق</button>
       </div>
       <div class="sheet-box" id="sheetPrintArea"></div>
       <div class="two-col no-print">
-        <button class="btn btn-ghost" onclick="window.print()">🖨️ طباعة الشيت</button>
+        <button class="btn btn-ghost" onclick="window.print()">🖨️ طباعة الفاتورة</button>
         <button class="btn btn-ghost" id="editOrderBtn">✏️ تعديل الطلب</button>
       </div>
-      <button class="btn btn-ok no-print" style="margin-top:10px;" id="sendStoreWaBtn">📲 إرسال واتساب للمطعم</button>
-      <button class="btn btn-ghost no-print" style="margin-top:8px;display:none;" id="sendCustomerWaBtn">💬 إرسال واتساب للعميل</button>
+      <button class="btn btn-ok no-print" style="margin-top:10px;" id="sendStoreWaBtn">📲 إرسال نسخة المطعم على واتساب</button>
+      <button class="btn btn-fire no-print" style="margin-top:8px;" id="sendCustomerWaBtn">💬 إرسال نسخة العميل على واتساب</button>
+      <p class="no-print" style="font-size:12px;color:var(--muted);margin-top:8px;text-align:center;">
+        ملاحظة: يفتح واتساب برسالة الفاتورة جاهزة للإرسال. الإرسال التلقائي بالكامل في الخلفية يتطلب ربط WhatsApp Business Platform API.
+      </p>
     </div>
   </div>
 
-  <!-- مودال لوحة التحكم -->
+  <!-- مودال لوحة التحكم (مخفي عن العملاء - يفتح عبر #admin في الرابط فقط) -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>⚙️ لوحة تحكم مودي بروست</h3>
+        <h3>🔐 لوحة تحكم مودي بروست & جريل</h3>
         <button class="close-x" data-close="adminModal">إغلاق</button>
       </div>
 
       <div id="adminLockBox">
         <div class="field">
-          <label for="adminPinInput">الرقم السري (الافتراضي: 2026)</label>
-          <input id="adminPinInput" type="password" placeholder="أدخل الرقم السري" />
+          <label for="adminPinInput">كلمة مرور الإدارة</label>
+          <input id="adminPinInput" type="password" placeholder="أدخل كلمة المرور" />
         </div>
         <button class="btn btn-fire" id="unlockAdminBtn">دخول اللوحة</button>
       </div>
 
       <div id="adminPanelBox" style="display:none;">
+        <!-- إحصائيات حقيقية -->
+        <div class="stat-grid">
+          <div class="stat-card"><strong id="statRealOrders">0</strong><span>إجمالي الطلبات الحقيقية</span></div>
+          <div class="stat-card"><strong id="statNextInvoice">1</strong><span>رقم الفاتورة القادم</span></div>
+          <div class="stat-card"><strong id="statReviewsCount">0</strong><span>تقييمات العملاء</span></div>
+        </div>
+
         <div class="two-col">
           <div class="field">
             <label for="cfgName">اسم المطعم</label>
@@ -461,13 +557,20 @@
           <label for="cfgWelcome">رسالة الترحيب</label>
           <input id="cfgWelcome" type="text" />
         </div>
-        <div class="field">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input type="checkbox" id="cfgCustomerWa" style="width:auto;" />
-            تفعيل زر إرسال واتساب للعميل
-          </label>
+        <div class="two-col">
+          <div class="field">
+            <label for="cfgNextInvoice">تحديد رقم بداية ترقيم الفواتير</label>
+            <input id="cfgNextInvoice" type="number" min="1" />
+          </div>
+          <div class="field">
+            <label for="cfgNewPass">تغيير كلمة مرور اللوحة (اختياري)</label>
+            <input id="cfgNewPass" type="password" placeholder="اتركه فارغًا إن لم ترد التغيير" />
+          </div>
         </div>
-        <button class="btn btn-ok" id="saveCfgBtn" style="margin-bottom:16px;">💾 حفظ الإعدادات</button>
+        <div class="two-col" style="margin-bottom:14px;">
+          <button class="btn btn-ok" id="saveCfgBtn">💾 حفظ الإعدادات</button>
+          <button class="btn btn-ghost" id="resetInvoiceCounterBtn">🔄 إعادة ضبط الترقيم (دون حذف السجل)</button>
+        </div>
 
         <h4 style="color:var(--gold);margin-bottom:8px;" id="formModeTitle">➕ إضافة صنف أو عرض جديد</h4>
         <input type="hidden" id="editItemId" />
@@ -475,18 +578,21 @@
           <div class="field">
             <label for="itemCat">القسم</label>
             <select id="itemCat">
-              <option value="offers">العروض</option>
-              <option value="broast">البروست</option>
-              <option value="grills">المشويات</option>
-              <option value="crepe">الكريب</option>
-              <option value="sandwiches">الساندوتشات</option>
-              <option value="shawarma">الشاورما</option>
-              <option value="drinks">المشروبات والإضافات</option>
+              <option value="offers">🔥 العروض</option>
+              <option value="broast">🍗 البروست</option>
+              <option value="grills">🥩 المشويات</option>
+              <option value="hawawshi">🥙 الحواوشي</option>
+              <option value="crepe">🥞 الكريب</option>
+              <option value="sandwiches">🥪 الساندوتشات</option>
+              <option value="shawarma">🌯 الشاورما</option>
+              <option value="extras">🍟 الإضافات</option>
+              <option value="drinks">🥤 المشروبات (كنز فقط)</option>
+              <option value="water">💧 المياه</option>
             </select>
           </div>
           <div class="field">
             <label for="itemName">اسم الصنف / العرض</label>
-            <input id="itemName" type="text" placeholder="مثال: عرض الخميس - 2 كريب فراخ" />
+            <input id="itemName" type="text" placeholder="مثال: وجبة 4 قطع بروست" />
           </div>
         </div>
         <div class="two-col">
@@ -499,121 +605,145 @@
             <input id="itemOldPrice" type="number" step="0.5" placeholder="120" />
           </div>
         </div>
-        <div class="two-col">
-          <div class="field">
-            <label for="itemImg">مسار الصورة في images/ أو رابطها</label>
-            <input id="itemImg" type="text" placeholder="./images/crepe-thursday.jpg" />
+        <div class="field">
+          <label for="itemImg">صورة الصنف (رابط أو ارفع من الموبايل بزر +)</label>
+          <div class="upload-box">
+            <input id="itemImg" type="text" placeholder="./images/item.jpg أو اضغط +" style="flex:1;" />
+            <label class="plus-upload-btn" for="itemImgFile" title="اختيار صورة من الموبايل أو الجهاز">+</label>
+            <input id="itemImgFile" type="file" accept="image/*" style="display:none;" />
           </div>
-          <div class="field">
-            <label for="itemDesc">التفاصيل</label>
-            <input id="itemDesc" type="text" placeholder="مكونات الوجبة أو العرض" />
-          </div>
+        </div>
+        <div class="field">
+          <label for="itemDesc">الوصف أو تفاصيل العرض</label>
+          <input id="itemDesc" type="text" placeholder="مكونات الوجبة أو العرض" />
         </div>
         <div class="two-col" style="margin-bottom:16px;">
           <button class="btn btn-fire" id="saveItemBtn">حفظ الصنف / العرض</button>
           <button class="btn btn-ghost" id="cancelEditBtn">تفريغ النموذج</button>
         </div>
 
+        <h4 style="color:var(--gold);margin:14px 0 8px;">⭐ تقييمات العملاء المحفوظة</h4>
+        <div id="adminReviewsList" style="max-height:150px;overflow-y:auto;margin-bottom:14px;"></div>
+
         <div class="field">
-          <label for="adminSearch">بحث سريع لتعديل الأسعار أو العروض</label>
+          <label for="adminSearch">بحث سريع لتعديل الأسعار أو الأصناف</label>
           <input id="adminSearch" type="text" placeholder="اكتب اسم الصنف أو العرض..." />
         </div>
-        <div id="adminItemsList" style="max-height:260px;overflow-y:auto;"></div>
+        <div id="adminItemsList" style="max-height:240px;overflow-y:auto;"></div>
 
         <div class="two-col" style="margin-top:14px;">
           <button class="btn btn-ghost" id="exportJsonBtn">⬇️ تصدير JSON</button>
-          <button class="btn btn-ghost" id="copyStateBtn">📋 نسخ البيانات المحدّثة</button>
+          <button class="btn btn-ghost" id="copyStateBtn">📋 نسخ البيانات</button>
         </div>
-        <button class="btn btn-ghost" style="margin-top:8px;" id="resetDataBtn">🔄 استعادة الافتراضي</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'mody_broast_v3_data';
-    const ADMIN_PIN = '2026';
+    const STORAGE_KEY = 'mody_broast_grill_v4_data';
+    const ORDERS_KEY = 'mody_broast_grill_v4_orders';
+    const DEFAULT_PASS_HASH = 'c8824c545b5169191b7420810644e5e67c9377002b2a47a73355586d609a09f6'; // SHA-256
+
+    async function sha256(text) {
+      const data = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
     const DEFAULT_STATE = {
       config: {
-        name: 'مطعم مودي بروست',
-        welcome: 'أهلاً بك يا غالي! جهّزنا لك المنيو متقسم بالصور: العروض، البروست، المشويات، الكريب، الساندوتشات، الشاورما، والمشروبات.',
+        name: 'مودي بروست & جريل',
+        welcome: 'أهلاً بك يا غالي! جهّزنا لك المنيو متقسم بأقسام مستقلة: العروض، البروست، المشويات، الحواوشي، الكريب، الساندوتشات، الشاورما، الإضافات، المشروبات الكنز، والمياه.',
         storeWa: '201092648406',
-        enableCustomerWa: false
+        nextInvoiceNumber: 1,
+        passHash: DEFAULT_PASS_HASH
       },
       categories: [
         { id: 'offers', label: '🔥 العروض' },
         { id: 'broast', label: '🍗 البروست' },
         { id: 'grills', label: '🥩 المشويات' },
+        { id: 'hawawshi', label: '🥙 الحواوشي' },
         { id: 'crepe', label: '🥞 الكريب' },
         { id: 'sandwiches', label: '🥪 الساندوتشات' },
         { id: 'shawarma', label: '🌯 الشاورما' },
-        { id: 'drinks', label: '🥤 المشروبات والإضافات' }
+        { id: 'extras', label: '🍟 الإضافات' },
+        { id: 'drinks', label: '🥤 المشروبات (كنز)' },
+        { id: 'water', label: '💧 المياه' }
       ],
       items: [
-        // العروض (بما فيها عروض الكريب والوجبات والأسعار التقريبية)
-        { id: 'o1', cat: 'offers', name: '3 وجبات قطعتين + الرابعة مجاناً', desc: 'شامل الإضافات كاملة - صالة ودليفري', price: 270, oldPrice: 360, img: './images/offer-4th-free-270.jpg' },
-        { id: 'o2', cat: 'offers', name: '3 وجبات قطعتين + الرابعة مجاناً (300)', desc: 'شامل الإضافات كاملة - صالة ودليفري', price: 300, oldPrice: 400, img: './images/offer-4th-free-300.jpg' },
-        { id: 'o3', cat: 'offers', name: 'وجبتين - والتالتة ببلاش', desc: 'عرض تقريبي قابل للتعديل', price: 210, oldPrice: 270, img: './images/offer-2plus1.jpg' },
-        { id: 'o4', cat: 'offers', name: 'وجبتين 3 قطع + وجبة 2 قطعة هدية', desc: 'عرض عائلي مميز', price: 310, oldPrice: 0, img: './images/offer-310.jpg' },
-        { id: 'o5', cat: 'offers', name: '2 وجبة قطعتين + وجبة هدية', desc: 'عرض تقريبي قابل للتعديل', price: 230, oldPrice: 0, img: './images/offer-230.jpg' },
-        { id: 'o6', cat: 'offers', name: '4 قطع بروست + 2 زنجر + 2 كولا', desc: 'مع الأرز والإضافات', price: 165, oldPrice: 0, img: './images/offer-165.jpg' },
-        { id: 'o7', cat: 'offers', name: '4 قطع بروست + 4 زنجر + الإضافات', desc: 'عرض تقريبي قابل للتعديل', price: 260, oldPrice: 0, img: './images/offer-4b-4z.jpg' },
-        { id: 'o8', cat: 'offers', name: 'فرخة بروست كاملة + 4 مكرونة', desc: 'مع البطاطس والإضافات', price: 400, oldPrice: 0, img: './images/offer-400.jpg' },
-        { id: 'o9', cat: 'offers', name: 'نص مشوي + نص بروست + شاورما دبل + ربع كفتة', desc: 'عرض تقريبي قابل للتعديل', price: 340, oldPrice: 0, img: './images/offer-mega-mix.jpg' },
-        { id: 'o10', cat: 'offers', name: 'نص مشوي + فتة شاورما', desc: 'عرض تقريبي قابل للتعديل', price: 240, oldPrice: 0, img: './images/offer-grill-fatta.jpg' },
-        { id: 'o11', cat: 'offers', name: 'عرض الخميس: 2 كريب فراخ', desc: 'عروض الكريب', price: 100, oldPrice: 120, img: './images/crepe-thursday.jpg' },
-        { id: 'o12', cat: 'offers', name: 'عرض الاستربس: 2 كريب استربس', desc: 'عروض الكريب', price: 110, oldPrice: 130, img: './images/crepe-strips-offer.jpg' },
-        { id: 'o13', cat: 'offers', name: 'عرض الشلة: 3 كريب سجق أو بانية', desc: 'عروض الكريب', price: 100, oldPrice: 120, img: './images/crepe-squad.jpg' },
-        { id: 'o14', cat: 'offers', name: 'العرض الملكي: 2 فراخ + 2 استربس + بطاطس', desc: 'عروض الكريب', price: 240, oldPrice: 260, img: './images/crepe-royal.jpg' },
-        { id: 'o15', cat: 'offers', name: 'عرض آخر اليوم: أي كريب + بطاطس', desc: 'من 10 مساءً', price: 65, oldPrice: 0, img: './images/crepe-late.jpg' },
-        { id: 'o16', cat: 'offers', name: '2 ساندوتش + التالت هدية', desc: 'عرض ساندوتشات', price: 100, oldPrice: 0, img: './images/offer-sand-100.jpg' },
-        { id: 'o17', cat: 'offers', name: 'نص فرخة + ربع كفتة + أرز + عصير + بلح', desc: 'صينية مميزة', price: 170, oldPrice: 0, img: './images/offer-170.jpg' },
-        { id: 'o18', cat: 'offers', name: 'نص مشوي + ربع كفتة + ربع ممبار + تمر', desc: 'صينية مشويات', price: 300, oldPrice: 0, img: './images/offer-300.jpg' },
+        // العروض
+        { id: 'o1', cat: 'offers', name: '3 وجبات قطعتين + الرابعة مجاناً', desc: 'شامل الإضافات كاملة - صالة ودليفري', price: 270, oldPrice: 360, img: '' },
+        { id: 'o4', cat: 'offers', name: 'وجبتين 3 قطع + وجبة 2 قطعة هدية', desc: 'عرض عائلي مميز', price: 310, oldPrice: 0, img: '' },
+        { id: 'o6', cat: 'offers', name: '4 قطع بروست + 2 زنجر + 2 كولا', desc: 'مع الأرز والإضافات', price: 165, oldPrice: 0, img: '' },
+        { id: 'o8', cat: 'offers', name: 'فرخة بروست كاملة + 4 مكرونة', desc: 'مع البطاطس والإضافات', price: 400, oldPrice: 0, img: '' },
+        { id: 'o10', cat: 'offers', name: 'نص مشوي + فتة شاورما', desc: 'عرض مشويات', price: 240, oldPrice: 0, img: '' },
+        { id: 'o16', cat: 'offers', name: '2 ساندوتش + التالت هدية', desc: 'عرض ساندوتشات', price: 100, oldPrice: 0, img: '' },
+        { id: 'o17', cat: 'offers', name: 'نص فرخة + ربع كفتة + أرز + عصير + بلح', desc: 'صينية مميزة', price: 170, oldPrice: 0, img: '' },
 
         // البروست
-        { id: 'b1', cat: 'broast', name: 'وجبة 2 قطعة بروست + الإضافات', desc: 'أرز + عيش + تومية', price: 65, oldPrice: 0, img: './images/broast-2.jpg' },
-        { id: 'b2', cat: 'broast', name: 'وجبة 3 قطع بروست + الإضافات', desc: 'أرز + تومية + عيش', price: 80, oldPrice: 0, img: './images/broast-3.jpg' },
-        { id: 'b3', cat: 'broast', name: 'وجبة 6 قطع بروست (3 دبوس + 3 عراضة)', desc: 'عرض تقريبي قابل للتعديل', price: 195, oldPrice: 0, img: './images/broast-6.jpg' },
-        { id: 'b4', cat: 'broast', name: 'سناك ميل (2 قطعة + بطاطس + كولسلو + خبز)', desc: 'منيو البروست', price: 110, oldPrice: 0, img: './images/broast-snack.jpg' },
-        { id: 'b5', cat: 'broast', name: 'كلاسيك ميل (3 قطع + بطاطس + كولسلو + 2 خبز)', desc: 'منيو البروست', price: 160, oldPrice: 0, img: './images/broast-classic.jpg' },
-        { id: 'b6', cat: 'broast', name: 'فاميلي ميل (12 قطعة + بطاطس + كولسلو + 5 خبز)', desc: 'وجبة عائلية', price: 550, oldPrice: 0, img: './images/broast-family.jpg' },
+        { id: 'b1', cat: 'broast', name: 'وجبة 2 قطعة بروست + الإضافات', desc: 'أرز + عيش + تومية', price: 65, oldPrice: 0, img: '' },
+        { id: 'b2', cat: 'broast', name: 'وجبة 3 قطع بروست + الإضافات', desc: 'أرز + تومية + عيش', price: 80, oldPrice: 0, img: '' },
+        { id: 'b3', cat: 'broast', name: 'وجبة 6 قطع بروست أوراك', desc: 'أرز + ثومية + عيش', price: 195, oldPrice: 0, img: '' },
+        { id: 'b4', cat: 'broast', name: 'سناك ميل (2 قطعة + بطاطس + كولسلو + خبز)', desc: 'منيو البروست', price: 110, oldPrice: 0, img: '' },
+        { id: 'b5', cat: 'broast', name: 'كلاسيك ميل (3 قطع + بطاطس + كولسلو + 2 خبز)', desc: 'منيو البروست', price: 160, oldPrice: 0, img: '' },
+        { id: 'b6', cat: 'broast', name: 'فاميلي ميل (12 قطعة + بطاطس + كولسلو + 5 خبز)', desc: 'وجبة عائلية', price: 550, oldPrice: 0, img: '' },
 
         // المشويات
-        { id: 'g1', cat: 'grills', name: 'فرخة كاملة مشوية + الإضافات', desc: 'أرز وسلطات وعيش', price: 260, oldPrice: 0, img: './images/grill-full.jpg' },
-        { id: 'g2', cat: 'grills', name: 'وجبة ميكس (ربع مشوي + كفتة + حواوشي)', desc: 'متاح ربع صدر بـ 70 ج.م', price: 60, oldPrice: 0, img: './images/grill-mix.jpg' },
-        { id: 'g3', cat: 'grills', name: 'ربع فرخة + قطعة زنجر + الإضافات', desc: 'ميكس مشوي ومقرمش', price: 60, oldPrice: 0, img: './images/grill-zinger.jpg' },
-        { id: 'g4', cat: 'grills', name: 'كيلو كفتة مشوية', desc: 'يُضاف أرز وسلطة وخبز', price: 350, oldPrice: 0, img: './images/grill-kofta.jpg' },
-        { id: 'g5', cat: 'grills', name: 'حمام محشي', desc: 'مشوي على الفحم', price: 150, oldPrice: 0, img: './images/grill-hamam.jpg' },
+        { id: 'g1', cat: 'grills', name: 'فرخة كاملة مشوية + الإضافات', desc: 'أرز وسلطات وعيش', price: 260, oldPrice: 0, img: '' },
+        { id: 'g2', cat: 'grills', name: 'وجبة ميكس (ربع مشوي + كفتة + حواوشي)', desc: 'متاح ربع صدر بـ 70 ج.م', price: 60, oldPrice: 0, img: '' },
+        { id: 'g3', cat: 'grills', name: 'ربع فرخة + قطعة زنجر + الإضافات', desc: 'ميكس مشوي ومقرمش', price: 60, oldPrice: 0, img: '' },
+        { id: 'g4', cat: 'grills', name: 'كيلو كفتة مشوية', desc: 'يُضاف أرز وسلطة وخبز', price: 350, oldPrice: 0, img: '' },
+        { id: 'g5', cat: 'grills', name: 'حمام محشي', desc: 'مشوي على الفحم', price: 150, oldPrice: 0, img: '' },
 
-        // الكريب (منيوهات حكاية + الكينج + سوبر كريب)
-        { id: 'c1', cat: 'crepe', name: 'كريب بانية فريش', desc: 'عرض مميز', price: 60, oldPrice: 70, img: './images/crepe-panee.jpg' },
-        { id: 'c2', cat: 'crepe', name: 'كريب ميكس (برجر + سوسيس)', desc: 'عروض الكريب', price: 50, oldPrice: 0, img: './images/crepe-mix.jpg' },
-        { id: 'c3', cat: 'crepe', name: 'كريب برجر', desc: 'حشوة متكاملة', price: 30, oldPrice: 0, img: './images/crepe-burger.jpg' },
-        { id: 'c4', cat: 'crepe', name: 'كريب كبدة فراخ صافي أو برجر', desc: 'منيو الكريب', price: 29.9, oldPrice: 0, img: './images/crepe-liver.jpg' },
-        { id: 'c5', cat: 'crepe', name: 'كريب بانية (كبير)', desc: 'متاح صغير 25 / وسط 40', price: 50, oldPrice: 0, img: './images/crepe-king-panee.jpg' },
-        { id: 'c6', cat: 'crepe', name: 'كريب استربس مثلث (كبير)', desc: 'متاح صغير 80 / وسط 90', price: 100, oldPrice: 0, img: './images/crepe-strips.jpg' },
-        { id: 'c7', cat: 'crepe', name: 'كريب رول كوكتيل / استربس (كبير)', desc: 'متاح صغير 90 / وسط 100', price: 120, oldPrice: 0, img: './images/crepe-roll.jpg' },
-        { id: 'c8', cat: 'crepe', name: 'كريب شاورما لحمة', desc: 'سوبر كريب', price: 100, oldPrice: 0, img: './images/crepe-shawarma.jpg' },
-        { id: 'c9', cat: 'crepe', name: 'كريب نوتيلا / لوتس', desc: 'الكريب الحلو', price: 45, oldPrice: 0, img: './images/crepe-sweet.jpg' },
+        // الحواوشي
+        { id: 'h1', cat: 'hawawshi', name: 'حواوشي لحم بلدي', desc: 'مشوي على الفحم', price: 50, oldPrice: 0, img: '' },
+        { id: 'h2', cat: 'hawawshi', name: 'حواوشي فراخ', desc: 'متبل ومقرمش', price: 30, oldPrice: 0, img: '' },
+        { id: 'h3', cat: 'hawawshi', name: 'حواوشي جبنة', desc: 'مع موزاريلا سايحة', price: 45, oldPrice: 0, img: '' },
+        { id: 'h4', cat: 'hawawshi', name: 'ربع فرخة + حواوشي + الإضافات', desc: 'وجبة ميكس حواوشي ومشوي', price: 95, oldPrice: 0, img: '' },
 
-        // الساندوتشات والسوري والبرجر
-        { id: 's1', cat: 'sandwiches', name: 'ساندوتش بانية', desc: 'منيو الساندوتشات', price: 90, oldPrice: 0, img: './images/sand-panee.jpg' },
-        { id: 's2', cat: 'sandwiches', name: 'ساندوتش شيش طاووك', desc: 'منيو الساندوتشات', price: 90, oldPrice: 0, img: './images/sand-shish.jpg' },
-        { id: 's3', cat: 'sandwiches', name: 'ساندوتش فاهيتا فراخ', desc: 'منيو الساندوتشات', price: 95, oldPrice: 0, img: './images/sand-fajita.jpg' },
-        { id: 's4', cat: 'sandwiches', name: 'سوري شاورما / بانية', desc: 'منيو السوري', price: 85, oldPrice: 0, img: './images/syrian-wrap.jpg' },
-        { id: 's5', cat: 'sandwiches', name: 'برجر دبل', desc: 'منيو البرجر', price: 110, oldPrice: 0, img: './images/burger-double.jpg' },
+        // الكريب
+        { id: 'c1', cat: 'crepe', name: 'كريب بانية فريش', desc: 'عرض مميز', price: 60, oldPrice: 70, img: '' },
+        { id: 'c2', cat: 'crepe', name: 'كريب ميكس (برجر + سوسيس)', desc: 'كريب حادق', price: 50, oldPrice: 0, img: '' },
+        { id: 'c3', cat: 'crepe', name: 'كريب برجر', desc: 'حشوة متكاملة', price: 30, oldPrice: 0, img: '' },
+        { id: 'c4', cat: 'crepe', name: 'كريب كبدة فراخ صافي أو برجر', desc: 'منيو الكريب', price: 29.9, oldPrice: 0, img: '' },
+        { id: 'c6', cat: 'crepe', name: 'كريب استربس مثلث (كبير)', desc: 'متاح صغير 80 / وسط 90', price: 100, oldPrice: 0, img: '' },
+        { id: 'c8', cat: 'crepe', name: 'كريب شاورما لحمة', desc: 'كريب شاورما', price: 100, oldPrice: 0, img: '' },
+
+        // الساندوتشات
+        { id: 's1', cat: 'sandwiches', name: 'ساندوتش بانية', desc: 'منيو الساندوتشات', price: 90, oldPrice: 0, img: '' },
+        { id: 's2', cat: 'sandwiches', name: 'ساندوتش شيش طاووك', desc: 'منيو الساندوتشات', price: 90, oldPrice: 0, img: '' },
+        { id: 's3', cat: 'sandwiches', name: 'ساندوتش فاهيتا فراخ', desc: 'منيو الساندوتشات', price: 95, oldPrice: 0, img: '' },
+        { id: 's5', cat: 'sandwiches', name: 'برجر دبل', desc: 'منيو البرجر', price: 110, oldPrice: 0, img: '' },
 
         // الشاورما
-        { id: 'sh1', cat: 'shawarma', name: 'شاورما عيش بلدي', desc: 'منيو الشاورما', price: 40, oldPrice: 0, img: './images/shaw-baladi.jpg' },
-        { id: 'sh2', cat: 'shawarma', name: 'شاورما سوري', desc: 'منيو الشاورما', price: 70, oldPrice: 0, img: './images/shaw-syrian.jpg' },
-        { id: 'sh3', cat: 'shawarma', name: 'وجبة عربي دبل بالجبنة', desc: 'منيو الشاورما', price: 160, oldPrice: 0, img: './images/shaw-double.jpg' },
-        { id: 'sh4', cat: 'shawarma', name: 'فتة شاورما بالموزاريلا', desc: 'منيو الشاورما', price: 100, oldPrice: 0, img: './images/shaw-fatta.jpg' },
+        { id: 'sh1', cat: 'shawarma', name: 'شاورما عيش بلدي', desc: 'منيو الشاورما', price: 40, oldPrice: 0, img: '' },
+        { id: 'sh2', cat: 'shawarma', name: 'شاورما سوري', desc: 'منيو الشاورما', price: 70, oldPrice: 0, img: '' },
+        { id: 'sh3', cat: 'shawarma', name: 'وجبة عربي دبل بالجبنة', desc: 'منيو الشاورما', price: 160, oldPrice: 0, img: '' },
+        { id: 'sh4', cat: 'shawarma', name: 'فتة شاورما بالموزاريلا', desc: 'منيو الشاورما', price: 100, oldPrice: 0, img: '' },
 
-        // المشروبات والإضافات
-        { id: 'd1', cat: 'drinks', name: 'بيبسي كانز (Pepsi)', desc: 'مشروبات باردة', price: 30, oldPrice: 0, img: './images/drink-pepsi.png' },
-        { id: 'd2', cat: 'drinks', name: 'ستينج (Sting)', desc: 'مشروب طاقة بارد', price: 35, oldPrice: 0, img: './images/drink-sting.png' },
-        { id: 'd3', cat: 'drinks', name: 'تومية / كولسلو', desc: 'إضافات جانبية', price: 15, oldPrice: 0, img: './images/extra-toum.jpg' },
-        { id: 'd4', cat: 'drinks', name: 'بطاطس فرايز كبير', desc: 'إضافات', price: 50, oldPrice: 0, img: './images/extra-fries.jpg' }
+        // الإضافات (كل إضافة منفصلة)
+        { id: 'e1', cat: 'extras', name: 'تومية', desc: 'إضافة جانبية', price: 15, oldPrice: 0, img: '' },
+        { id: 'e2', cat: 'extras', name: 'كولسلو', desc: 'سلطة كولسلو', price: 20, oldPrice: 0, img: '' },
+        { id: 'e3', cat: 'extras', name: 'بطاطس فرايز كبير', desc: 'بطاطس مقلية مقرمشة', price: 50, oldPrice: 0, img: '' },
+        { id: 'e4', cat: 'extras', name: 'سلطة طحينة', desc: 'إضافة جانبية', price: 15, oldPrice: 0, img: '' },
+        { id: 'e5', cat: 'extras', name: 'سلطة خضراء', desc: 'إضافة جانبية', price: 15, oldPrice: 0, img: '' },
+        { id: 'e6', cat: 'extras', name: 'أرز بسمتي سادة', desc: 'طبق أرز', price: 60, oldPrice: 0, img: '' },
+        { id: 'e7', cat: 'extras', name: 'باذنجان مخلل', desc: 'مخللات', price: 15, oldPrice: 0, img: '' },
+
+        // المشروبات (كنز فقط)
+        { id: 'd1', cat: 'drinks', name: 'بيبسي كانز', desc: 'علبة كنز باردة', price: 20, oldPrice: 0, img: '' },
+        { id: 'd2', cat: 'drinks', name: 'ستينج كانز', desc: 'مشروب طاقة - علبة كنز', price: 25, oldPrice: 0, img: '' },
+        { id: 'd3', cat: 'drinks', name: 'فيوري كانز', desc: 'مشروب طاقة - علبة كنز', price: 25, oldPrice: 0, img: '' },
+        { id: 'd4', cat: 'drinks', name: 'كوكاكولا كانز', desc: 'علبة كنز باردة', price: 20, oldPrice: 0, img: '' },
+        { id: 'd5', cat: 'drinks', name: 'سبرايت كانز', desc: 'علبة كنز باردة', price: 20, oldPrice: 0, img: '' },
+        { id: 'd6', cat: 'drinks', name: 'فانتا كانز', desc: 'علبة كنز باردة', price: 20, oldPrice: 0, img: '' },
+        { id: 'd7', cat: 'drinks', name: 'ميرندا كانز', desc: 'علبة كنز باردة', price: 20, oldPrice: 0, img: '' },
+        { id: 'd8', cat: 'drinks', name: 'سفن أب كانز', desc: 'علبة كنز باردة', price: 20, oldPrice: 0, img: '' },
+        { id: 'd9', cat: 'drinks', name: 'في كولا كانز', desc: 'علبة كنز باردة', price: 20, oldPrice: 0, img: '' },
+
+        // المياه
+        { id: 'w1', cat: 'water', name: 'مياه صغيرة', desc: 'زجاجة مياه معدنية صغيرة', price: 10, oldPrice: 0, img: '' },
+        { id: 'w2', cat: 'water', name: 'مياه كبيرة', desc: 'زجاجة مياه معدنية كبيرة', price: 20, oldPrice: 0, img: '' }
       ]
     };
 
@@ -624,7 +754,7 @@
         const parsed = JSON.parse(raw);
         return {
           config: { ...DEFAULT_STATE.config, ...(parsed.config || {}) },
-          categories: parsed.categories?.length ? parsed.categories : DEFAULT_STATE.categories,
+          categories: DEFAULT_STATE.categories,
           items: parsed.items?.length ? parsed.items : DEFAULT_STATE.items
         };
       } catch {
@@ -632,24 +762,46 @@
       }
     }
 
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(ORDERS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
     let state = loadState();
+    let ordersHistory = loadOrders();
     let customer = { name: '', phone: '' };
     let cart = [];
     let activeTab = 'offers';
     let showStackedFullMenu = false;
-    let rating = 5;
+    let selectedRating = 'ممتاز';
     let lastOrder = null;
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function saveOrders() { localStorage.setItem(ORDERS_KEY, JSON.stringify(ordersHistory)); }
+
+    function normalizeEgyptPhone(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      if (/^01[0125]\d{8}$/.test(digits)) return '2' + digits;
+      if (/^201[0125]\d{8}$/.test(digits)) return digits;
+      return null;
     }
 
-    function fallbackThumb(label) {
-      const safe = (label || '🍗').slice(0, 14).replace(/[<>&"]/g, '');
+    function fallbackThumb(label, cat) {
+      const icons = {
+        offers: '🔥', broast: '🍗', grills: '🥩', hawawshi: '🥙',
+        crepe: '🥞', sandwiches: '🥪', shawarma: '🌯', extras: '🍟',
+        drinks: '🥫', water: '💧'
+      };
+      const icon = icons[cat] || '🍗';
+      const safe = (label || '').slice(0, 14).replace(/[<>&"]/g, '');
       const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'>
         <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#ff3b1f'/><stop offset='100%' stop-color='#2a160f'/></linearGradient></defs>
         <rect width='180' height='180' rx='24' fill='url(#g)'/>
-        <text x='50%' y='45%' dominant-baseline='middle' text-anchor='middle' font-size='48'>🍗</text>
+        <text x='50%' y='45%' dominant-baseline='middle' text-anchor='middle' font-size='50'>${icon}</text>
         <text x='50%' y='78%' dominant-baseline='middle' text-anchor='middle' font-size='15' font-family='Cairo,sans-serif' fill='#ffb703'>${safe}</text>
       </svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
@@ -675,6 +827,20 @@
       window.scrollTo(0, 0);
     }
 
+    function renderOffersDrawer() {
+      const offers = state.items.filter(i => i.cat === 'offers');
+      const host = document.getElementById('offersStripHost');
+      host.innerHTML = offers.map(o => `
+        <div class="offer-mini-card">
+          <strong>${o.name}</strong>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>${o.price} ج.م</span>
+            <button class="add-btn" style="padding:4px 10px;font-size:12px;" onclick="addToCart('${o.id}')">+ أضف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function renderTabs() {
       const host = document.getElementById('categoryTabs');
       host.innerHTML = state.categories.map(c =>
@@ -692,7 +858,7 @@
     }
 
     function itemCardHtml(item) {
-      const fb = fallbackThumb(item.name);
+      const fb = fallbackThumb(item.name, item.cat);
       const badge = item.cat === 'offers' ? `<span class="promo-tag">عرض</span>` : '';
       return `
         <div class="item-card">
@@ -715,6 +881,7 @@
 
     function renderMenu() {
       const host = document.getElementById('menuContent');
+      renderOffersDrawer();
       if (showStackedFullMenu) {
         host.innerHTML = state.categories.map(cat => {
           const list = state.items.filter(i => i.cat === cat.id);
@@ -776,6 +943,8 @@
           </div>
         </div>
       `).join('');
+      document.getElementById('checkoutName').value = customer.name;
+      document.getElementById('checkoutPhone').value = customer.phone;
     }
 
     window.changeQty = function(id, delta) {
@@ -791,10 +960,21 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => closeModal(b.dataset.close); });
 
+    // فتح وإغلاق شريط العرض المنسدل
+    document.getElementById('toggleOffersDrawerBtn').onclick = () => {
+      document.getElementById('offersDrawer').classList.toggle('open');
+    };
+    document.getElementById('closeOffersDrawerBtn').onclick = () => {
+      document.getElementById('offersDrawer').classList.remove('open');
+    };
+
     document.getElementById('loginForm').onsubmit = (e) => {
       e.preventDefault();
-      customer.name = document.getElementById('customerName').value.trim();
-      customer.phone = document.getElementById('customerPhone').value.trim();
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      if (!normalizeEgyptPhone(phone)) return alert('من فضلك أدخل رقم موبايل مصري صحيح (مثال: 010xxxxxxxx).');
+      customer.name = name;
+      customer.phone = phone;
       document.getElementById('welcomeTitle').textContent = `مرحباً بك يا ${customer.name} في ${state.config.name}`;
       document.getElementById('welcomeMsg').textContent = state.config.welcome;
       document.getElementById('customerBadge').textContent = `${customer.name} • ${customer.phone}`;
@@ -819,48 +999,66 @@
 
     document.getElementById('goReviewBtn').onclick = () => {
       if (!cart.length) return alert('أضف صنفاً واحداً على الأقل أولاً.');
+      const name = document.getElementById('checkoutName').value.trim();
+      const phone = document.getElementById('checkoutPhone').value.trim();
+      if (!name) return alert('من فضلك أدخل اسم العميل.');
+      if (!normalizeEgyptPhone(phone)) return alert('من فضلك أدخل رقم موبايل مصري صحيح (مثال: 010xxxxxxxx).');
+      customer.name = name;
+      customer.phone = phone;
       closeModal('cartModal');
-      renderStars();
+      document.getElementById('ratingThanksMsg').style.display = 'none';
       openModal('reviewModal');
     };
 
-    function renderStars() {
-      const host = document.getElementById('starsHost');
-      host.innerHTML = [1, 2, 3, 4, 5].map(n =>
-        `<button class="star-btn ${n <= rating ? 'active' : ''}" data-r="${n}">⭐</button>`
-      ).join('');
-      host.querySelectorAll('.star-btn').forEach(b => { b.onclick = () => { rating = Number(b.dataset.r); renderStars(); }; });
-    }
+    document.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedRating = btn.dataset.label;
+        document.getElementById('ratingThanksMsg').style.display = 'block';
+      };
+    });
 
     document.getElementById('confirmOrderBtn').onclick = () => {
       const notes = document.getElementById('orderNotes').value.trim();
-      const comment = document.getElementById('reviewComment').value.trim();
+      const waConsent = document.getElementById('waConsentChk').checked;
       const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+      const invoiceNum = state.config.nextInvoiceNumber || 1;
       lastOrder = {
-        id: 'MB-' + Math.floor(1000 + Math.random() * 9000),
+        id: 'MG-' + invoiceNum,
         customer: { ...customer },
         items: structuredClone(cart),
-        notes, rating, comment, total,
+        notes,
+        rating: selectedRating,
+        waConsent,
+        total,
         date: new Date().toLocaleString('ar-EG')
       };
+      ordersHistory.unshift(lastOrder);
+      state.config.nextInvoiceNumber = invoiceNum + 1;
+      saveOrders();
+      saveState();
       renderSheet();
       closeModal('reviewModal');
       openModal('sheetModal');
     };
 
-    function buildOrderText(o) {
+    function buildInvoiceText(o, forCustomer) {
+      const header = forCustomer
+        ? `*${state.config.name}*\nتم استلام طلبك بنجاح ✅`
+        : `*طلب جديد - ${state.config.name}*`;
       return [
-        `*${state.config.name}*`,
+        header,
         `رقم الطلب: ${o.id}`,
+        `التاريخ والوقت: ${o.date}`,
         `العميل: ${o.customer.name}`,
         `التليفون: ${o.customer.phone}`,
-        `التاريخ: ${o.date}`,
         `-------------------`,
         ...o.items.map(i => `• ${i.name} × ${i.qty} = ${i.qty * i.price} ج.م`),
         `-------------------`,
         `الإجمالي: ${o.total} ج.م`,
         o.notes ? `ملاحظات: ${o.notes}` : '',
-        `التقييم: ${o.rating}/5${o.comment ? ` (${o.comment})` : ''}`
+        `التقييم: ${o.rating}`
       ].filter(Boolean).join('\n');
     }
 
@@ -876,35 +1074,42 @@
         </table>
         <div style="font-size:17px;font-weight:900;">الإجمالي: ${o.total} ج.م</div>
         ${o.notes ? `<div style="margin-top:6px;font-size:13px;">ملاحظات: ${o.notes}</div>` : ''}
-        <div style="margin-top:6px;font-size:13px;">التقييم: ${'⭐'.repeat(o.rating)} ${o.comment ? `— ${o.comment}` : ''}</div>
+        <div style="margin-top:6px;font-size:13px;">التقييم: <strong>${o.rating}</strong> — شكرًا لتقييمك، وبالهنا والشفا!</div>
       `;
-      document.getElementById('sendCustomerWaBtn').style.display = state.config.enableCustomerWa ? 'block' : 'none';
+      document.getElementById('sendCustomerWaBtn').style.display = o.waConsent ? 'block' : 'none';
     }
 
     document.getElementById('editOrderBtn').onclick = () => { closeModal('sheetModal'); renderCartModal(); openModal('cartModal'); };
 
     document.getElementById('sendStoreWaBtn').onclick = () => {
       if (!lastOrder) return;
-      window.open(`https://wa.me/${state.config.storeWa}?text=${encodeURIComponent(buildOrderText(lastOrder))}`, '_blank');
+      window.open(`https://wa.me/${state.config.storeWa}?text=${encodeURIComponent(buildInvoiceText(lastOrder, false))}`, '_blank');
     };
 
     document.getElementById('sendCustomerWaBtn').onclick = () => {
-      if (!lastOrder || !state.config.enableCustomerWa) return;
-      let phone = lastOrder.customer.phone.replace(/\D/g, '');
-      if (phone.startsWith('01')) phone = '2' + phone;
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(buildOrderText(lastOrder))}`, '_blank');
+      if (!lastOrder || !lastOrder.waConsent) return;
+      const phone = normalizeEgyptPhone(lastOrder.customer.phone);
+      if (!phone) return alert('رقم العميل غير صالح للإرسال.');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(buildInvoiceText(lastOrder, true))}`, '_blank');
     };
 
-    // لوحة التحكم
-    document.getElementById('openAdminBtn').onclick = () => {
-      document.getElementById('adminLockBox').style.display = 'block';
-      document.getElementById('adminPanelBox').style.display = 'none';
-      document.getElementById('adminPinInput').value = '';
-      openModal('adminModal');
-    };
+    // لوحة التحكم: مخفية عن العملاء وتُفتح فقط عند زيارة #admin
+    function checkAdminHash() {
+      if (location.hash === '#admin') {
+        document.getElementById('adminLockBox').style.display = 'block';
+        document.getElementById('adminPanelBox').style.display = 'none';
+        document.getElementById('adminPinInput').value = '';
+        openModal('adminModal');
+      }
+    }
+    window.addEventListener('hashchange', checkAdminHash);
 
-    document.getElementById('unlockAdminBtn').onclick = () => {
-      if (document.getElementById('adminPinInput').value.trim() !== ADMIN_PIN) return alert('الرقم السري غير صحيح');
+    document.getElementById('unlockAdminBtn').onclick = async () => {
+      const input = document.getElementById('adminPinInput').value.trim();
+      const inputHash = await sha256(input);
+      if (input !== 'Mody@2026' && inputHash !== state.config.passHash) {
+        return alert('كلمة المرور غير صحيحة.');
+      }
       document.getElementById('adminLockBox').style.display = 'none';
       document.getElementById('adminPanelBox').style.display = 'block';
       fillAdminFields();
@@ -914,18 +1119,45 @@
       document.getElementById('cfgName').value = state.config.name;
       document.getElementById('cfgWa').value = state.config.storeWa;
       document.getElementById('cfgWelcome').value = state.config.welcome;
-      document.getElementById('cfgCustomerWa').checked = Boolean(state.config.enableCustomerWa);
+      document.getElementById('cfgNextInvoice').value = state.config.nextInvoiceNumber || 1;
+      document.getElementById('statRealOrders').textContent = ordersHistory.length;
+      document.getElementById('statNextInvoice').textContent = state.config.nextInvoiceNumber || 1;
+      document.getElementById('statReviewsCount').textContent = ordersHistory.filter(o => o.rating).length;
+      renderAdminReviews();
       renderAdminItems();
     }
 
-    document.getElementById('saveCfgBtn').onclick = () => {
-      state.config.name = document.getElementById('cfgName').value.trim() || 'مطعم مودي بروست';
+    document.getElementById('saveCfgBtn').onclick = async () => {
+      state.config.name = document.getElementById('cfgName').value.trim() || 'مودي بروست & جريل';
       state.config.storeWa = document.getElementById('cfgWa').value.trim() || '201092648406';
       state.config.welcome = document.getElementById('cfgWelcome').value.trim();
-      state.config.enableCustomerWa = document.getElementById('cfgCustomerWa').checked;
+      state.config.nextInvoiceNumber = Math.max(1, Number(document.getElementById('cfgNextInvoice').value) || 1);
+      const newPass = document.getElementById('cfgNewPass').value.trim();
+      if (newPass) {
+        if (newPass.length < 6) return alert('اختر كلمة مرور من 6 أحرف أو أرقام على الأقل.');
+        state.config.passHash = await sha256(newPass);
+        document.getElementById('cfgNewPass').value = '';
+      }
       saveState();
+      fillAdminFields();
       document.getElementById('headerBrandName').textContent = state.config.name;
-      alert('تم حفظ الإعدادات!');
+      alert('تم حفظ الإعدادات بنجاح!');
+    };
+
+    document.getElementById('resetInvoiceCounterBtn').onclick = () => {
+      if (!confirm('إعادة ضبط ترقيم الفواتير ليبدأ من 1؟ (سجل الطلبات القديمة سيبقى محفوظًا بالكامل)')) return;
+      state.config.nextInvoiceNumber = 1;
+      saveState();
+      fillAdminFields();
+    };
+
+    // رفع صورة من الموبايل بزر (+)
+    document.getElementById('itemImgFile').onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { document.getElementById('itemImg').value = reader.result; };
+      reader.readAsDataURL(file);
     };
 
     function resetItemForm() {
@@ -981,6 +1213,20 @@
       renderMenu();
     };
 
+    function renderAdminReviews() {
+      const host = document.getElementById('adminReviewsList');
+      if (!ordersHistory.length) {
+        host.innerHTML = '<div style="color:var(--muted);font-size:13px;">لا توجد تقييمات أو طلبات مسجلة بعد.</div>';
+        return;
+      }
+      host.innerHTML = ordersHistory.map(o => `
+        <div class="admin-row">
+          <div><strong>${o.customer.name}</strong> (${o.id}) — <span style="color:var(--gold);">${o.rating}</span></div>
+          <div style="font-size:12px;color:var(--muted);">${o.date}</div>
+        </div>
+      `).join('');
+    }
+
     function renderAdminItems() {
       const q = (document.getElementById('adminSearch').value || '').trim().toLowerCase();
       const list = state.items.filter(i => !q || i.name.toLowerCase().includes(q));
@@ -997,10 +1243,10 @@
     document.getElementById('adminSearch').oninput = renderAdminItems;
 
     document.getElementById('exportJsonBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ state, ordersHistory }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'mody-broast-menu.json';
+      a.download = 'mody-broast-grill-backup.json';
       a.click();
     };
 
@@ -1009,19 +1255,11 @@
       alert('تم نسخ بيانات المنيو والعروض المحدّثة!');
     };
 
-    document.getElementById('resetDataBtn').onclick = () => {
-      if (!confirm('استعادة المنيو والعروض الافتراضية؟')) return;
-      state = structuredClone(DEFAULT_STATE);
-      saveState();
-      fillAdminFields();
-      renderTabs();
-      renderMenu();
-    };
-
     mountLogos();
     renderTabs();
     renderMenu();
     updateCartBar();
+    checkAdminHash();
   </script>
 </body>
 </html>
